@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import { profile } from "@/data/profile";
 import { ui } from "@/data/ui";
 import type { Lang } from "@/lib/i18n";
-import { asset } from "@/lib/asset";
 import { Arrow } from "./Arrow";
 import { SectionLink } from "./SectionLink";
 import { CvLinks } from "./CvLinks";
@@ -43,24 +42,8 @@ export function Hero({ lang }: { lang: Lang }) {
           </p>
         </div>
 
-        <div className="mt-10 grid items-end gap-10 md:grid-cols-12 lg:mt-16">
-          {/* Photo */}
-          <div className="fade-up order-first md:order-last md:col-span-4" style={d("0.15s")}>
-            <figure className="relative w-36 sm:w-48 md:ml-auto md:w-full md:max-w-[22rem]">
-              {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
-              <img
-                src={asset(profile.photo)}
-                alt={t.photoAlt}
-                width={1200}
-                height={1500}
-                fetchPriority="high"
-                className="aspect-[4/5] w-full rounded-[1.2rem] border border-line object-cover shadow-[var(--shadow)]"
-              />
-              <span aria-hidden="true" className="node-ping absolute -left-1.5 top-8 h-3 w-3 rounded-full border-2 border-bg bg-accent" />
-            </figure>
-          </div>
-
-          <div className="md:col-span-8">
+        <div className="mt-14 lg:mt-24">
+          <div className="max-w-5xl">
             <h1 id="hero-title" className="t-display text-[clamp(3.2rem,11vw,9.5rem)] [font-variation-settings:'opsz'_96,'wdth'_92]">
               <span className="sr-only">
                 {profile.name}. {profile.headline[lang]}

@@ -59,7 +59,7 @@ export function Interests({ lang }: { lang: Lang }) {
   const t = ui[lang].sections.interests;
   return (
     <section id="interests" aria-labelledby="interests-title" className={sectionCls}>
-      <SectionHead index="02" kicker={t.kicker} title={t.title} id="interests-title" />
+      <SectionHead index="02" kicker={t.kicker} title={t.title} id="interests-title" aside={<p className="t-lead max-w-[60ch] text-ink-2">{t.lead}</p>} />
       <ul className="mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
         {interests.map((f, i) => (
           <Reveal as="li" key={f.id} delay={(i % 3) * 0.06} className={i === 0 ? "lg:row-span-1" : ""}>

@@ -22,9 +22,9 @@ export const profile = {
   cv: { de: "/cv/Lebenslauf-Ioan-Manolache.pdf", en: "/cv/CV-Ioan-Manolache-EN.pdf" },
 
   headline: {
-    de: "Motiviert, zuverlässig und bereit zu lernen",
-    en: "Motivated, reliable and ready to learn",
-    ro: "Motivat, serios și dornic să învăț",
+    de: "Ingenieur für Automatisierungstechnik und Angewandte Informatik",
+    en: "Engineer in Automation and Applied Informatics",
+    ro: "Inginer în Automatică și Informatică Aplicată",
   } satisfies L,
 
   /** The central message. */
@@ -42,9 +42,9 @@ export const profile = {
 
   /** Fields I want to work in. Used in the CV header and in metadata. */
   fields: {
-    de: "Elektroinstallation · Energienetze · Automatisierung · IT",
-    en: "Electrical installation · Power grids · Automation · IT",
-    ro: "Instalații electrice · Rețele de energie · Automatizări · IT",
+    de: "Elektrotechnik und Energie · Automatisierung · IT · Neue Technologien",
+    en: "Electrical engineering and energy · Automation · IT · New technologies",
+    ro: "Electrotehnică și energie · Automatizări · IT · Tehnologii noi",
   } satisfies L,
 
   about: {

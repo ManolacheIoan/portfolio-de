@@ -35,7 +35,8 @@ const de = {
     about: { kicker: "Über mich", title: "Ehrlich: wenig Praxis, *viel Lernwille*" },
     interests: {
       kicker: "Das interessiert mich",
-      title: "Fünf Bereiche, *die ich lernen möchte*",
+      title: "Ich lerne gern *Neues*",
+      lead: "Mich interessiert vor allem Technik: wie etwas funktioniert, wie man es baut und besser macht. Diese Bereiche möchte ich kennenlernen, und gern auch weitere.",
       what: "Worum es geht",
       learn: "Was ich lernen möchte",
     },
@@ -158,7 +159,8 @@ const en: Ui = {
     about: { kicker: "About me", title: "Honestly: little practice, *a lot of will to learn*" },
     interests: {
       kicker: "What interests me",
-      title: "Five fields *I want to learn*",
+      title: "I like learning *new things*",
+      lead: "Above all I'm interested in technology: how things work, how they are built and how to make them better. These are the fields I want to get to know, and others too.",
       what: "What it is",
       learn: "What I want to learn",
     },
@@ -279,7 +281,8 @@ const ro: Ui = {
     about: { kicker: "Despre mine", title: "Sincer: puțină practică, *multă dorință de a învăța*" },
     interests: {
       kicker: "Ce mă interesează",
-      title: "Cinci domenii *pe care vreau să le învăț*",
+      title: "Îmi place să învăț *lucruri noi*",
+      lead: "Mă interesează în primul rând tehnica: cum funcționează lucrurile, cum se construiesc și cum se pot face mai bine. Domeniile de mai jos vreau să le cunosc, și cu plăcere și altele.",
       what: "Despre ce e vorba",
       learn: "Ce vreau să învăț",
     },
