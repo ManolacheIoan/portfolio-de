@@ -289,23 +289,7 @@ body::after {
   }
 }
 
-/* Rotating badge, marquee, pulsing dot */
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.spin-slow {
-  animation: spin 22s linear infinite;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee-track {
-  animation: marquee 40s linear infinite;
-}
+/* Pulsing "available" dot */
 @keyframes pulse-dot {
   0%,
   100% {
@@ -372,8 +356,7 @@ body::after {
     transform: none !important;
     opacity: 1 !important;
   }
-  .spin-slow,
-  .marquee-track,
+  .pulse-dot,
   .pulse,
   .node-ping {
     animation: none !important;

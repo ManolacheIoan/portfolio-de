@@ -1,44 +1,72 @@
-# John Mnl · Portofoliu
+# Portfolio DE · Ioan Manolache
 
-Portofoliul personal al lui Ioan Manolache (John Mnl), Software Engineer din România.
+Portofoliu pentru candidaturi la firme din Germania: instalații electrice, energie și construcții.
+Mesajul central: „Ich fange gern unten an, lerne den Beruf und kann später auch bei Technik und IT helfen.”
 
-**Live:** [manolacheioan.github.io](https://manolacheioan.github.io)
+Pornit dintr-o copie a portofoliului `johnmnl-portfolio`, cu identitate proprie („Netz”: grafit, cupru, linii de înaltă tensiune).
 
-![Previzualizarea portofoliului](public/og-v2.png)
+![Previzualizare](public/og-de.png)
 
-## Ce conține
+## Limbi și pagini
 
-- **Proiecte:** pagină pentru fiecare proiect, cu capturi de ecran, funcții, tehnologii și link spre codul sursă. Filtre după tip (personal sau demo) și după tehnologie.
-- **Despre mine, educație și tehnologii:** tehnologiile sunt interactive. Alegi una și vezi în ce proiecte am folosit-o.
-- **Contact:** formular care trimite mesajele prin Formspree.
-- **Bilingv:** română (implicit, `/`) și engleză (`/en/`).
-- **Temă luminoasă și întunecată**, salvată pentru fiecare vizitator, fără flash la încărcare.
-- **Animații** la scroll și tranziții între pagini, care se opresc pentru cei care au setat „reduced motion”.
+| | DE (implicit) | EN | RO |
+|---|---|---|---|
+| Acasă | `/` | `/en/` | `/ro/` |
+| Proiecte | `/projekte/` | `/en/projects/` | `/ro/proiecte/` |
+| Proiect | `/projekte/<slug>/` | `/en/projects/<slug>/` | `/ro/proiecte/<slug>/` |
+| Impressum | `/impressum/` | `/en/legal-notice/` | `/ro/impressum/` |
+| Datenschutz | `/datenschutz/` | `/en/privacy/` | `/ro/confidentialitate/` |
+
+Comutatorul DE/EN/RO din antet e vizibil și pe telefon și păstrează pagina curentă.
+
+## Unde sunt textele
+
+Tot conținutul stă în [`data/`](data), în toate trei limbile (o limbă lipsă e eroare de tip):
+
+- `profile.ts`: nume, contact, mesaj, despre mine
+- `sections.ts`: interese, ce aduc, disponibilitate, echipă, studii, drum, limbi
+- `projects.ts`: cele 30 de proiecte (4 principale, 8 aplicații, 18 demo)
+- `ui.ts`: textele interfeței, titluri, metadate
+- `legal.ts`: Impressum și Datenschutz (schiță)
+- `cv.ts`: texte doar pentru CV (DE și EN)
+
+## Comenzi
+
+```bash
+npm run dev          # dezvoltare
+npm run build        # site static în out/
+npm run serve        # servește out/ sub /portfolio-de pe portul 4180
+npm run check        # typecheck + lint + build + linkuri + traduceri + teste e2e
+npm run images       # assets/projects/*.png → public/projects/*.webp (640/960/1200)
+npm run cv           # CV-urile fără telefon pentru site: public/cv/*.pdf
+npm run og           # imaginile de previzualizare og-de/en/ro.png
+```
+
+**CV cu telefon (pentru firme, în afara git și a site-ului):** `sh ../portfolio-de-privat/make-cv.sh`. Generează PDF-urile în `~/Proiecte/portfolio-de-privat/`.
+
+## Teste
+
+- `tests/site.spec.ts`: pentru DE, EN și RO, pe telefon și desktop: toate secțiunile vizibile, fără erori în consolă, noindex/canonical/hreflang, comutatorul de limbă păstrează pagina, filtrele, toate cele 30 de pagini de proiect, „Code auf Anfrage”, CV-urile, contact fără telefon, paginile legale, meniul mobil, 404, robots.txt și sitemap.
+- `tests/a11y.spec.ts`: axe (WCAG 2.2 AA) pe fiecare tip de pagină × 3 limbi × temă luminoasă și întunecată × telefon și desktop.
+- `scripts/check-links.mjs`: fiecare link intern, imagine și ancoră din `out/`.
+- `scripts/check-i18n.mjs`: traduceri lipsă sau goale, aceleași chei în `ui`, proiectele din CV există pe site, `lang` corect pe fiecare pagină.
+
+## Înainte de publicare
+
+Site-ul **nu e publicat** și nu are repo pe GitHub.
+
+1. **Impressum și Datenschutz** ([`data/legal.ts`](data/legal.ts)): completează câmpurile marcate cu `[...]`:
+   - adresa poștală (stradă și număr, cod poștal și oraș, țară). Pentru §5 DDG trebuie o adresă la care se poate livra.
+   - furnizorul de hosting (de ex. GitHub Pages: GitHub Inc., cu transfer în SUA)
+   - furnizorul de e-mail
+   - cât timp păstrezi e-mailurile primite
+   - data publicării
+   - eventual un al doilea canal de contact rapid (§5 DDG cere „schnelle elektronische Kontaktaufnahme”; e-mailul de obicei ajunge, dar verifică)
+2. **Adresa site-ului:** `NEXT_PUBLIC_SITE_URL` (implicit `https://manolacheioan.github.io/portfolio-de`). Din ea se calculează `basePath`, linkurile canonice și sitemap-ul. Pentru un domeniu propriu: `NEXT_PUBLIC_SITE_URL=https://domeniu.de npm run build`.
+3. **Indexare:** acum fiecare pagină are `noindex`. Când vrei să apară în Google, pune `INDEXING = true` în [`lib/seo.ts`](lib/seo.ts). `robots.txt` permite deja accesul crawlerelor, ca să poată vedea eticheta.
+4. Regenerează CV-urile și imaginile OG dacă schimbi datele (`npm run cv`, `npm run og`).
+5. Rulează `npm run check`.
 
 ## Tehnologii
 
-Next.js 16 (App Router, export static) · React 19 · TypeScript · Tailwind CSS 4 · Motion
-
-## Detalii tehnice
-
-- Site complet static: `npm run build` generează HTML, CSS și JS în `/out`.
-- Publicare automată pe GitHub Pages prin GitHub Actions la fiecare push pe `main`, cu verificare de lint înainte de build ([`deploy.yml`](.github/workflows/deploy.yml)).
-- SEO: metadate și previzualizări pentru fiecare pagină, versiuni de limbă, sitemap și date structurate (JSON-LD).
-- Conținutul stă separat de componente, în [`/data`](data): profil, proiecte, educație, tehnologii și textele interfeței în ambele limbi.
-- Capturile proiectelor sunt optimizate în WebP, în trei dimensiuni, cu `npm run images`.
-- Teste end-to-end cu Playwright, pe telefon și desktop: pagina principală, schimbarea limbii, tema, filtrele de proiecte, linkurile de cod sursă, formularul de contact (fără trimiteri reale) și pagina 404. Plus verificarea automată de accesibilitate cu axe (WCAG 2.2 AA). Rulează la fiecare push, înainte de publicare.
-- Lighthouse pe desktop: 98–99 la performanță și 100 la accesibilitate, bune practici și SEO.
-
-## Rulare locală
-
-```bash
-npm install
-npm run dev     # http://localhost:3000
-npm run build   # site-ul static în /out
-npm run lint && npm run typecheck
-npm run test:e2e   # teste Playwright pe build-ul din /out (rulează întâi npm run build)
-```
-
-## Autor
-
-Ioan Manolache · [LinkedIn](https://www.linkedin.com/in/ioan-manolache-469a2a31b/) · [GitHub](https://github.com/ManolacheIoan)
+Next.js 16 (App Router, export static) · React 19 · TypeScript · Tailwind CSS 4 · Motion · Playwright + axe

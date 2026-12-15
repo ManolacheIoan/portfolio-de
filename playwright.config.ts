@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
-/** The tests run against the static build in out/ (run `npm run build` first). */
+/** The tests run against the static build in out/ (run `npm run build` first), served under the base path. */
 const PORT = 4180;
+const BASE = (process.env.BASE_PATH ?? "/portfolio-de").replace(/\/$/, "");
 
 export default defineConfig({
   testDir: "tests",
@@ -10,9 +11,9 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"]],
   use: {
-    baseURL: `http://localhost:${PORT}`,
-    timezoneId: "Europe/Bucharest",
-    locale: "ro-RO",
+    baseURL: `http://localhost:${PORT}${BASE}/`,
+    timezoneId: "Europe/Berlin",
+    locale: "de-DE",
     colorScheme: "light",
   },
   projects: [
@@ -21,8 +22,8 @@ export default defineConfig({
   ],
   webServer: {
     command: "node scripts/serve.mjs",
-    url: `http://localhost:${PORT}`,
-    env: { PORT: String(PORT) },
+    url: `http://localhost:${PORT}${BASE}/`,
+    env: { PORT: String(PORT), BASE_PATH: BASE },
     reuseExistingServer: !process.env.CI,
   },
 });
