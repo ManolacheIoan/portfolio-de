@@ -19,14 +19,16 @@ export function Reveal({
 }) {
   const reduce = useReducedMotion();
   const Tag = motion[as];
-  if (reduce) return <Tag className={className}>{children}</Tag>;
+  // data-reveal: with reduced motion, CSS shows the content at once (the server-rendered
+  // inline opacity:0 would otherwise stay, because React can't know the setting before hydration).
   return (
     <Tag
+      data-reveal=""
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay }}
+      transition={reduce ? { duration: 0 } : { duration: 0.9, ease: [0.16, 1, 0.3, 1], delay }}
     >
       {children}
     </Tag>

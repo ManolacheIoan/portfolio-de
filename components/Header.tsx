@@ -1,20 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { profile } from "@/data/profile";
 import { ui } from "@/data/ui";
-import { otherLangPath, paths, type Lang } from "@/lib/i18n";
+import { paths, type Lang } from "@/lib/i18n";
+import { asset } from "@/lib/asset";
 import { ThemeToggle } from "./ThemeToggle";
 import { Arrow } from "./Arrow";
 import { SectionLink } from "./SectionLink";
+import { LangSwitch } from "./LangSwitch";
+import { cvHref, mainCv } from "./CvLinks";
 
 export function Monogram({ className = "h-9 w-9" }: { className?: string }) {
   return (
     <span aria-hidden="true" className={`relative grid place-items-center rounded-full bg-ink text-bg ${className}`}>
-      <span className="font-display text-[0.8rem] font-bold tracking-[-0.06em]">JM</span>
+      <span className="font-display text-[0.8rem] font-bold tracking-[-0.06em]">IM</span>
       <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-bg bg-accent" />
     </span>
   );
@@ -22,7 +24,6 @@ export function Monogram({ className = "h-9 w-9" }: { className?: string }) {
 
 export function Header({ lang }: { lang: Lang }) {
   const t = ui[lang];
-  const pathname = usePathname() || "/";
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -96,10 +97,10 @@ export function Header({ lang }: { lang: Lang }) {
 
   // `id` = section of the home page (scrolls there); otherwise a normal page link.
   const links: { href: string; label: string; id?: string }[] = [
-    { href: paths.projects(lang), label: t.nav.work },
-    { href: paths.section(lang, "despre"), label: t.nav.about, id: "despre" },
-    { href: paths.section(lang, "educatie"), label: t.nav.education, id: "educatie" },
-    { href: paths.section(lang, "tehnologii"), label: t.nav.stack, id: "tehnologii" },
+    { href: paths.section(lang, "about"), label: t.nav.about, id: "about" },
+    { href: paths.section(lang, "interests"), label: t.nav.interests, id: "interests" },
+    { href: paths.section(lang, "projects"), label: t.nav.projects, id: "projects" },
+    { href: paths.section(lang, "journey"), label: t.nav.journey, id: "journey" },
     { href: paths.section(lang, "contact"), label: t.nav.contact, id: "contact" },
   ];
   const navLink = (l: (typeof links)[number], className: string, children: React.ReactNode, extra?: { onNavigate?: () => void; autoFocus?: boolean }) =>
@@ -121,9 +122,8 @@ export function Header({ lang }: { lang: Lang }) {
       history.scrollRestoration = "manual";
     } catch {}
     window.scrollTo({ top: 0, behavior: "instant" });
-    location.assign(paths.home(lang));
+    location.assign(asset(paths.home(lang)));
   }
-  const other: Lang = lang === "ro" ? "en" : "ro";
 
   return (
     <>
@@ -136,12 +136,13 @@ export function Header({ lang }: { lang: Lang }) {
         } ${scrolled && !open ? "border-line bg-bg/75 backdrop-blur-xl" : "border-transparent bg-transparent backdrop-blur-none"}`}
       >
         <div className="container-x flex h-16 items-center justify-between gap-4 sm:h-[4.5rem] lg:grid lg:grid-cols-[1fr_auto_1fr]">
-          <a href={paths.home(lang)} onClick={goHome} className="flex min-h-11 items-center gap-3 lg:justify-self-start">
+          <a href={asset(paths.home(lang))} onClick={goHome} className="flex min-h-11 items-center gap-3 lg:justify-self-start">
             <Monogram />
-            <span className="font-display text-[1.05rem] font-semibold tracking-[-0.03em]">{profile.alias}</span>
+            <span className="hidden font-display text-[1.05rem] font-semibold tracking-[-0.03em] sm:inline">{profile.name}</span>
+            <span className="sr-only sm:hidden">{profile.name}</span>
           </a>
 
-          <nav aria-label={lang === "ro" ? "Principal" : "Main"} className="hidden lg:block">
+          <nav aria-label={t.navLabel} className="hidden lg:block">
             <ul className="flex items-center gap-1 rounded-full border border-line bg-surface/50 px-2 py-1">
               {links.map((l) => (
                 <li key={l.href}>
@@ -152,17 +153,9 @@ export function Header({ lang }: { lang: Lang }) {
           </nav>
 
           <div className="flex items-center gap-2 lg:justify-self-end">
-            <a
-              href={otherLangPath(pathname, other)}
-              hrefLang={other}
-              lang={other}
-              title={t.langSwitchLabel}
-              className="t-label grid h-10 min-w-10 place-items-center rounded-full border border-line px-3 text-ink transition hover:border-line-strong"
-            >
-              {other.toUpperCase()}
-            </a>
+            <LangSwitch lang={lang} />
             <ThemeToggle lang={lang} />
-            <a href={profile.cv} download="Ioan_Manolache_CV.pdf" className="btn btn-primary hidden !min-h-10 !px-4 text-sm sm:inline-flex">
+            <a href={cvHref(mainCv(lang))} download className="btn btn-primary hidden !min-h-10 !px-4 text-sm xl:inline-flex">
               {t.cv} <Arrow dir="s" className="h-3.5 w-3.5" />
             </a>
             <button
@@ -171,7 +164,7 @@ export function Header({ lang }: { lang: Lang }) {
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="t-label grid h-10 place-items-center rounded-full border border-line px-4 text-ink lg:hidden"
+              className="t-label grid h-10 place-items-center rounded-full border border-line px-3 text-ink sm:px-4 lg:hidden"
             >
               {open ? t.close : t.menu}
             </button>
@@ -192,7 +185,7 @@ export function Header({ lang }: { lang: Lang }) {
             transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
             className="fixed inset-0 z-40 flex flex-col bg-surface pt-24 lg:hidden"
           >
-            <nav className="container-x flex-1" aria-label={lang === "ro" ? "Principal" : "Main"}>
+            <nav className="container-x flex-1" aria-label={t.navLabel}>
               <ul className="grid gap-1">
                 {links.map((l, i) => (
                   <li key={l.href} className="overflow-hidden border-b border-line">
@@ -203,7 +196,7 @@ export function Header({ lang }: { lang: Lang }) {
                     >
                       {navLink(
                         l,
-                        "flex items-baseline justify-between py-4 font-display text-[2.6rem] font-semibold leading-none tracking-[-0.04em]",
+                        "flex items-baseline justify-between py-4 font-display text-[clamp(2rem,9vw,2.6rem)] font-semibold leading-none tracking-[-0.04em]",
                         <>
                           {l.label}
                           <span className="t-label text-muted">0{i + 1}</span>
@@ -216,10 +209,10 @@ export function Header({ lang }: { lang: Lang }) {
               </ul>
             </nav>
             <div className="container-x flex items-center justify-between gap-4 pb-8 pt-6">
-              <a href={profile.cv} download="Ioan_Manolache_CV.pdf" className="btn btn-primary">
-                {t.downloadCv} <Arrow dir="s" />
+              <a href={cvHref(mainCv(lang))} download className="btn btn-primary">
+                {t.cvDownload} <Arrow dir="s" />
               </a>
-              <span className="t-label text-muted">{profile.city[lang]}</span>
+              <span className="t-label text-muted">{profile.availability[lang]}</span>
             </div>
           </motion.div>
         ) : null}
