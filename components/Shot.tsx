@@ -1,4 +1,6 @@
-/** A project screenshot (pre-optimized WebP in two sizes, 16:10). */
+import { asset } from "@/lib/asset";
+
+/** A project screenshot (pre-optimized WebP in three sizes, 16:10). */
 export function Shot({
   name,
   alt,
@@ -12,11 +14,12 @@ export function Shot({
   priority?: boolean;
   className?: string;
 }) {
+  const src = (w: number) => asset(`/projects/${name}-${w}.webp`);
   return (
     // eslint-disable-next-line @next/next/no-img-element -- static export: images are pre-optimized by scripts/optimize-images.mjs
     <img
-      src={`/projects/${name}-1200.webp`}
-      srcSet={`/projects/${name}-640.webp 640w, /projects/${name}-960.webp 960w, /projects/${name}-1200.webp 1200w`}
+      src={src(1200)}
+      srcSet={`${src(640)} 640w, ${src(960)} 960w, ${src(1200)} 1200w`}
       sizes={sizes}
       width={1200}
       height={750}

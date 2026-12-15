@@ -1,5 +1,6 @@
 import {
   siCaddy,
+  siRedis,
   siClaude,
   siDocker,
   siExpo,
@@ -57,6 +58,7 @@ const brand: Record<string, string> = {
   sqlalchemy: siSqlalchemy.path,
   expo: siExpo.path,
   firebase: siFirebase.path,
+  redis: siRedis.path,
 };
 
 // Simple line icons for things that aren't brands.

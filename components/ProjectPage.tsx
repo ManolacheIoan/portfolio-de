@@ -4,15 +4,16 @@ import { techById, techName } from "@/data/tech";
 import { ui } from "@/data/ui";
 import { paths, type Lang } from "@/lib/i18n";
 import { KindBadge, ProjectMedia } from "./ProjectCard";
+import { Shot } from "./Shot";
 import { TechIcon } from "./TechIcon";
 import { Reveal } from "./Reveal";
 import { Arrow } from "./Arrow";
 import { PageTransition } from "./PageTransition";
 
 const toneColor: Record<Project["statusTone"], string> = {
-  live: "bg-[#5fd47a]",
-  ready: "bg-accent",
-  local: "bg-[#e0a04a]",
+  ready: "bg-[#4fbf6a]",
+  local: "bg-accent",
+  wip: "bg-cool",
   demo: "bg-line-strong",
 };
 
@@ -56,7 +57,7 @@ export function ProjectPage({ project, lang }: { project: Project; lang: Lang })
             <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
               <div className="bg-bg p-5">
                 <dt className="t-label text-muted">{t.type}</dt>
-                <dd className="mt-2">{project.kind === "demo" ? ui[lang].projects.demoBadge : ui[lang].projects.personalBadge}</dd>
+                <dd className="mt-2">{project.tier === "demo" ? ui[lang].projects.demoBadge : ui[lang].projects.appBadge}</dd>
               </div>
               <div className="bg-bg p-5">
                 <dt className="t-label text-muted">{t.status}</dt>
@@ -88,7 +89,7 @@ export function ProjectPage({ project, lang }: { project: Project; lang: Lang })
                           {l.label[lang]} <Arrow dir="ne" className="h-3.5 w-3.5" />
                         </a>
                       ) : (
-                        <span key={l.label.en} className="text-ink-2">
+                        <span key={l.label.de} className="text-ink-2">
                           {l.label[lang]}
                         </span>
                       ),
@@ -101,6 +102,24 @@ export function ProjectPage({ project, lang }: { project: Project; lang: Lang })
 
           {/* Body */}
           <div className="md:col-span-7 md:col-start-6">
+            {project.story ? (
+              <Reveal className="mb-14">
+                <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+                  {(
+                    [
+                      ["problem", ui[lang].sections.projects.problem],
+                      ["did", ui[lang].sections.projects.did],
+                      ["learned", ui[lang].sections.projects.learned],
+                    ] as const
+                  ).map(([k, label]) => (
+                    <div key={k} className="bg-bg p-5">
+                      <dt className="t-label text-accent-fg">{label}</dt>
+                      <dd className="mt-2 text-ink-2">{project.story![k][lang]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Reveal>
+            ) : null}
             <Reveal>
               <h2 className="t-label text-muted">{t.about}</h2>
               <div className="mt-5 grid gap-5">
@@ -122,16 +141,34 @@ export function ProjectPage({ project, lang }: { project: Project; lang: Lang })
                 ))}
               </ol>
             </Reveal>
-            {project.kind === "demo" ? (
-              <Reveal className="mt-10">
-                <p className="rounded-2xl border border-dashed border-line-strong p-5 text-ink-2">
-                  <span className="t-label mr-2 text-accent-fg">Demo</span>
-                  {t.demoNote}
-                </p>
-              </Reveal>
-            ) : null}
+            <Reveal className="mt-10">
+              <p className="rounded-2xl border border-dashed border-line-strong p-5 text-ink-2">
+                <span className="t-label mr-2 text-accent-fg">{project.tier === "demo" ? "Demo" : ui[lang].projects.appBadge}</span>
+                {project.tier === "demo" ? t.demoNote : t.aiNote}
+              </p>
+            </Reveal>
           </div>
         </div>
+
+        {project.gallery?.length ? (
+          <div className="container-x mt-20 sm:mt-28">
+            <h2 className="t-label text-muted">{t.gallery}</h2>
+            <ul className="mt-6 grid gap-6 md:grid-cols-2">
+              {project.gallery.map((g) => (
+                <Reveal as="li" key={g.image}>
+                  <figure>
+                    <div className="overflow-hidden rounded-[1.1rem] border border-line bg-surface">
+                      <div className="aspect-[16/10]">
+                        <Shot name={g.image} alt={g.alt[lang]} sizes="(min-width: 768px) 50vw, 100vw" />
+                      </div>
+                    </div>
+                    <figcaption className="mt-3 text-sm text-muted">{g.alt[lang]}</figcaption>
+                  </figure>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        ) : null}
 
         {/* Next project */}
         <div className="container-x mt-24 sm:mt-32">
