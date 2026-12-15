@@ -11,7 +11,7 @@ export function Diagram({ lang, compact = false }: { lang: Lang; compact?: boole
         className="absolute inset-0 opacity-60"
         style={{ backgroundImage: "radial-gradient(var(--line-strong) 1px, transparent 1px)", backgroundSize: "22px 22px" }}
       />
-      <ol className={`relative grid w-[86%] ${compact ? "gap-1.5" : "gap-2.5 sm:gap-3"}`} aria-hidden="true">
+      <ol className={`relative grid w-[86%] max-w-2xl ${compact ? "gap-1.5" : "gap-2.5 sm:gap-3 md:gap-4"}`} aria-hidden="true">
         {steps.map((step, i) => (
           <li
             key={step}
@@ -19,7 +19,7 @@ export function Diagram({ lang, compact = false }: { lang: Lang; compact?: boole
             style={{ marginLeft: `${i * (compact ? 5 : 6)}%` }}
           >
             <span className="t-label grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-[0.65rem] text-on-accent">{i + 1}</span>
-            <span className={`truncate font-medium ${compact ? "text-xs sm:text-sm" : "text-sm sm:text-base"}`}>{step}</span>
+            <span className={`truncate font-medium ${compact ? "text-xs sm:text-sm" : "text-sm sm:text-base md:text-lg"}`}>{step}</span>
           </li>
         ))}
       </ol>
