@@ -1,13 +1,13 @@
 import { Fragment } from "react";
 
-/** Renders text from /data where words between *stars* become the italic serif accent. */
+/** Renders text from /data where words between *stars* are highlighted in copper. */
 export function Rich({ text }: { text: string }) {
   const parts = text.split(/\*(.+?)\*/g);
   return (
     <>
       {parts.map((part, i) =>
         i % 2 === 1 ? (
-          <span key={i} className="em-serif">
+          <span key={i} className="em-accent">
             {part}
           </span>
         ) : (

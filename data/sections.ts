@@ -220,9 +220,9 @@ export const education: {
     note: { de: "Abgeschlossen", en: "Completed", ro: "Absolvită" },
     thesis: {
       title: {
-        de: "Abschlussarbeit: „Progres 100“, eine Handy-App gegen schlechte Gewohnheiten",
-        en: "Thesis: “Progres 100”, a mobile app for breaking bad habits",
-        ro: "Lucrarea de licență: „Progres 100”, o aplicație mobilă pentru renunțarea la obiceiurile nocive",
+        de: "„Progres 100“, eine Handy-App gegen schlechte Gewohnheiten",
+        en: "“Progres 100”, a mobile app for breaking bad habits",
+        ro: "„Progres 100”, o aplicație mobilă pentru renunțarea la obiceiurile nocive",
       },
       summary: {
         de: "Mit React Native, Expo und Firebase. Die App zeigt den Fortschritt und gibt Tipps, die mit KI (Claude API) erzeugt werden.",

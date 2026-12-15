@@ -1,59 +1,86 @@
-import { isPlaceholder, profile } from "@/data/profile";
+"use client";
+
+import { useState } from "react";
+import { profile } from "@/data/profile";
 import { ui } from "@/data/ui";
 import type { Lang } from "@/lib/i18n";
-import { Rich } from "./Rich";
+import { SectionHead } from "./SectionHead";
 import { Reveal } from "./Reveal";
-import { ContactForm } from "./ContactForm";
 import { SocialIcon } from "./SocialIcon";
 import { Arrow } from "./Arrow";
+import { CvLinks } from "./CvLinks";
 
+/** 11 · Kontakt: email, LinkedIn, GitHub. No phone, no address, no form. */
 export function Contact({ lang }: { lang: Lang }) {
   const t = ui[lang].sections.contact;
-  const links = [
-    { name: "email" as const, label: profile.email, href: `mailto:${profile.email}`, show: true },
-    { name: "github" as const, label: "GitHub", href: profile.socials.github, show: !isPlaceholder(profile.socials.github) },
-    { name: "linkedin" as const, label: "LinkedIn", href: profile.socials.linkedin, show: !isPlaceholder(profile.socials.linkedin) },
-  ].filter((l) => l.show);
+  const [state, setState] = useState<"idle" | "copied" | "error">("idle");
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setState("copied");
+    } catch {
+      setState("error");
+    }
+    setTimeout(() => setState("idle"), 2500);
+  }
+
+  const socials = [
+    { name: "linkedin" as const, href: profile.socials.linkedin, label: "LinkedIn", handle: "in/ioan-manolache" },
+    { name: "github" as const, href: profile.socials.github, label: "GitHub", handle: "ManolacheIoan" },
+  ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden py-24 sm:py-32">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-10 -z-10 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,#8e3a7d_35%,transparent),transparent_70%)] blur-2xl" />
-      <div className="container-x">
-        <p data-section-head className="t-label flex items-center gap-3 border-t border-line pt-6 text-muted md:pt-8">
-          <span className="text-accent-fg">(06)</span>
-          <span aria-hidden="true" className="h-px w-8 bg-line-strong" />
-          {t.kicker}
-        </p>
+    <section id="contact" aria-labelledby="contact-title" className="container-x scroll-mt-20 pb-24 pt-20 sm:pb-32 sm:pt-28">
+      <SectionHead index="10" kicker={t.kicker} title={t.title} id="contact-title" />
+      <div className="mt-12 sm:mt-16 md:ml-[25%]">
         <Reveal>
-          <h2 id="contact-title" className="t-display mt-10 max-w-[13ch] text-[clamp(3.2rem,9vw,8.5rem)] [font-variation-settings:'opsz'_96,'wdth'_92]">
-            <Rich text={t.title} />
-          </h2>
+          <p className="t-lead max-w-[48ch] text-ink-2">{t.lead}</p>
+          <p className="t-label mt-10 text-muted">{t.email}</p>
+          <a
+            href={`mailto:${profile.email}`}
+            className="link-u mt-3 inline-block break-all font-display text-[clamp(1.5rem,4.6vw,3.4rem)] font-semibold leading-tight tracking-[-0.03em]"
+          >
+            {profile.email}
+          </a>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <a href={`mailto:${profile.email}`} className="btn btn-primary">
+              {t.email} <Arrow dir="ne" />
+            </a>
+            <button type="button" onClick={copy} className="btn btn-ghost">
+              {state === "copied" ? t.copied : t.copy}
+            </button>
+            <span role="status" aria-live="polite" className="text-sm text-muted">
+              {state === "error" ? t.copyError : state === "copied" ? t.copied : ""}
+            </span>
+          </div>
         </Reveal>
-        <div className="mt-14 grid gap-14 sm:mt-20 md:grid-cols-12">
-          <Reveal className="md:col-span-4">
-            <p className="t-lead text-ink-2">{t.lead}</p>
-            <ul className="mt-8 grid gap-1">
-              {links.map((l) => (
-                <li key={l.name}>
-                  <a
-                    href={l.href}
-                    {...(l.name === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-                    className="group flex items-center justify-between gap-4 border-b border-line py-4 transition hover:border-accent-fg"
-                  >
-                    <span className="flex min-w-0 items-center gap-3">
-                      <SocialIcon name={l.name} className="h-5 w-5 shrink-0 text-muted transition group-hover:text-accent-fg" />
-                      <span className="truncate text-lg">{l.label}</span>
-                    </span>
-                    <Arrow dir="ne" className="h-4 w-4 shrink-0 transition duration-500 group-hover:rotate-45" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          <Reveal className="md:col-span-7 md:col-start-6" delay={0.1}>
-            <ContactForm lang={lang} />
-          </Reveal>
-        </div>
+        <Reveal delay={0.1}>
+          <ul className="mt-12 grid gap-3 sm:grid-cols-2">
+            {socials.map((s) => (
+              <li key={s.name}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-4 rounded-2xl border border-line p-5 transition hover:border-accent"
+                >
+                  <span className="grid h-11 w-11 place-items-center rounded-full border border-line-strong transition group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent">
+                    <SocialIcon name={s.name} />
+                  </span>
+                  <span>
+                    <span className="block font-medium">{s.label}</span>
+                    <span className="block text-sm text-muted">{s.handle}</span>
+                  </span>
+                  <Arrow dir="ne" className="ml-auto h-4 w-4 text-muted transition group-hover:text-accent-fg" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10">
+            <CvLinks lang={lang} />
+          </div>
+        </Reveal>
       </div>
     </section>
   );
