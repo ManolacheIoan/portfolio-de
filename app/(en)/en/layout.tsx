@@ -3,10 +3,10 @@ import "../../globals.css";
 import { baseMetadata, themeColor } from "@/lib/seo";
 import { SiteShell } from "@/components/SiteShell";
 
-// Root layout for the English pages (`/en/`, `/en/projects/...`).
+// Root layout for the English pages (/en/…).
 export const metadata = baseMetadata("en");
 export const viewport: Viewport = { themeColor };
 
-export default function EnglishLayout({ children }: { children: React.ReactNode }) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return <SiteShell lang="en">{children}</SiteShell>;
 }

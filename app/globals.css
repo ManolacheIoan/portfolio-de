@@ -2,60 +2,65 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* ───────────── Palette: "Prună & Sulf" ─────────────
-   Dark: plum-black ink with sulfur yellow. Light: lilac paper with deep plum.
-   `accent` is the sulfur fill (buttons, marker), `accent-fg` is the text-safe accent color. */
+/* ───────────── Palette: "Netz" ─────────────
+   Graphite with copper (the wire) and a cool steel blue (the line, the sky).
+   Dark: graphite night. Light: cool paper grey.
+   `accent` is the copper fill (buttons, nodes), `accent-fg` is the text-safe copper,
+   `cool` the steel blue used for lines and secondary details. */
 :root {
   color-scheme: light;
-  --bg: #f1edf1;
-  --surface: #e8e2e9;
-  --surface-2: #ddd5df;
-  --ink: #1a121e;
-  --ink-2: #45394c;
-  --muted: #675b6e;
-  --line: rgb(26 18 30 / 0.13);
-  --line-strong: rgb(26 18 30 / 0.28);
-  --accent: #e3cd42;
-  --on-accent: #17101b;
-  --accent-fg: #7a2a69;
-  --glow: rgb(122 42 105 / 0.1);
-  --shadow: 0 30px 60px -30px rgb(40 15 45 / 0.35);
-  --grain-opacity: 0.05;
+  --bg: #eef1f2;
+  --surface: #e4e9eb;
+  --surface-2: #d8dfe2;
+  --ink: #0f171a;
+  --ink-2: #33434a;
+  --muted: #55646a;
+  --line: rgb(15 23 26 / 0.12);
+  --line-strong: rgb(15 23 26 / 0.26);
+  --accent: #c9773f;
+  --on-accent: #140a03;
+  --accent-fg: #94491b;
+  --cool: #3d6f86;
+  --glow: rgb(201 119 63 / 0.1);
+  --shadow: 0 30px 60px -32px rgb(14 30 38 / 0.35);
+  --grain-opacity: 0.04;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #110c14;
-  --surface: #18111c;
-  --surface-2: #221829;
-  --ink: #f3eef5;
-  --ink-2: #cdc3d4;
-  --muted: #9b90a4;
-  --line: rgb(243 238 245 / 0.1);
-  --line-strong: rgb(243 238 245 / 0.24);
-  --accent: #e6d35c;
-  --on-accent: #16101a;
-  --accent-fg: #e6d35c;
-  --glow: rgb(230 211 92 / 0.08);
+  --bg: #0d1316;
+  --surface: #121a1e;
+  --surface-2: #19242a;
+  --ink: #eef3f4;
+  --ink-2: #c2ced2;
+  --muted: #8d9da3;
+  --line: rgb(238 243 244 / 0.1);
+  --line-strong: rgb(238 243 244 / 0.24);
+  --accent: #da8a4f;
+  --on-accent: #140a03;
+  --accent-fg: #e9a16c;
+  --cool: #86b6cb;
+  --glow: rgb(218 138 79 / 0.08);
   --shadow: 0 30px 60px -30px rgb(0 0 0 / 0.7);
-  --grain-opacity: 0.07;
+  --grain-opacity: 0.06;
 }
 
 /* No theme chosen yet and no JS: follow the system. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --bg: #110c14;
-    --surface: #18111c;
-    --surface-2: #221829;
-    --ink: #f3eef5;
-    --ink-2: #cdc3d4;
-    --muted: #9b90a4;
-    --line: rgb(243 238 245 / 0.1);
-    --line-strong: rgb(243 238 245 / 0.24);
-    --accent: #e6d35c;
-    --accent-fg: #e6d35c;
-    --glow: rgb(230 211 92 / 0.08);
+    --bg: #0d1316;
+    --surface: #121a1e;
+    --surface-2: #19242a;
+    --ink: #eef3f4;
+    --ink-2: #c2ced2;
+    --muted: #8d9da3;
+    --line: rgb(238 243 244 / 0.1);
+    --line-strong: rgb(238 243 244 / 0.24);
+    --accent: #da8a4f;
+    --accent-fg: #e9a16c;
+    --cool: #86b6cb;
+    --glow: rgb(218 138 79 / 0.08);
   }
 }
 
@@ -71,8 +76,8 @@
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --color-accent-fg: var(--accent-fg);
+  --color-cool: var(--cool);
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -132,7 +137,7 @@ body::after {
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1;
-  font-size: clamp(2.4rem, 6.2vw, 5.4rem);
+  font-size: clamp(2.1rem, 5.4vw, 4.6rem);
   text-wrap: balance;
 }
 @utility t-h3 {
@@ -152,12 +157,8 @@ body::after {
   line-height: 1.55;
   text-wrap: pretty;
 }
-/* Words marked with *stars* in /data: italic serif in the accent color. */
-@utility em-serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+/* Words marked with *stars* in /data: same font, copper. */
+@utility em-accent {
   color: var(--accent-fg);
 }
 
@@ -308,7 +309,7 @@ body::after {
 @keyframes pulse-dot {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgb(120 220 140 / 0.55);
+    box-shadow: 0 0 0 0 rgb(95 212 122 / 0.5);
   }
   60% {
     box-shadow: 0 0 0 7px rgb(120 220 140 / 0);
@@ -366,13 +367,25 @@ body::after {
     transition-duration: 0.001ms !important;
   }
   .hero-letter,
-  .fade-up {
-    transform: none;
-    opacity: 1;
+  .fade-up,
+  [data-reveal] {
+    transform: none !important;
+    opacity: 1 !important;
   }
   .spin-slow,
-  .marquee-track {
+  .marquee-track,
+  .pulse,
+  .node-ping {
     animation: none !important;
+  }
+  .pulse {
+    opacity: 0 !important;
+  }
+  .wire {
+    stroke-dashoffset: 0 !important;
+  }
+  .pylon {
+    opacity: 1 !important;
   }
   ::view-transition-group(*),
   ::view-transition-old(*),
@@ -477,7 +490,7 @@ body::after {
 
 /* ───────────── Footer wordmark ───────────── */
 .footer-mark {
-  font-size: clamp(4.2rem, 18.5vw, 19rem);
+  font-size: clamp(3.4rem, 15.5vw, 16rem);
   background: linear-gradient(180deg, var(--ink) 25%, color-mix(in srgb, var(--ink) 8%, transparent) 95%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -485,48 +498,99 @@ body::after {
   margin-bottom: -0.04em;
 }
 
-/* ───────────── Hero background ───────────── */
-.hero-blob {
-  position: absolute;
-  border-radius: 999px;
-  filter: blur(90px);
-  opacity: 0.55;
+/* ───────────── Power lines (hero, dividers) ─────────────
+   Conductors draw themselves once, then a short copper pulse runs along them now and then.
+   With reduced motion everything is simply drawn and still. */
+.wire {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: wire-draw 2.4s var(--ease-out-expo) forwards;
+  animation-delay: var(--d, 0s);
 }
-.hero-blob-a {
-  width: min(70vw, 900px);
-  height: min(70vw, 900px);
-  right: -18%;
-  top: -25%;
-  background: radial-gradient(circle, color-mix(in srgb, #8e3a7d 70%, transparent), transparent 70%);
-  animation: drift-a 22s ease-in-out infinite alternate;
+.pylon {
+  fill: none;
+  stroke: color-mix(in srgb, var(--line-strong) 75%, transparent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation: fade-in 1.2s ease-out forwards;
+  animation-delay: var(--d, 0s);
 }
-.hero-blob-b {
-  width: min(45vw, 560px);
-  height: min(45vw, 560px);
-  left: -12%;
-  bottom: -10%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%);
-  opacity: 0.28;
-  animation: drift-b 26s ease-in-out infinite alternate;
+.pulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 0.035 0.965;
+  stroke-dashoffset: 1.035;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px var(--accent));
+  animation: pulse-run 7s linear infinite;
+  animation-delay: var(--d, 2.6s);
 }
-:root[data-theme="light"] .hero-blob-a {
-  opacity: 0.35;
-}
-:root[data-theme="light"] .hero-blob-b {
-  opacity: 0.5;
-}
-@keyframes drift-a {
+@keyframes wire-draw {
   to {
-    transform: translate(-8%, 10%) scale(1.1);
+    stroke-dashoffset: 0;
   }
 }
-@keyframes drift-b {
+@keyframes fade-in {
   to {
-    transform: translate(12%, -8%) scale(0.9);
+    opacity: 1;
   }
+}
+@keyframes pulse-run {
+  0% {
+    stroke-dashoffset: 1.035;
+    opacity: 0;
+  }
+  4% {
+    opacity: 0.9;
+  }
+  40% {
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+  }
+  44%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+/* A node on a line (timeline, section heads). */
+@keyframes node-ping {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+}
+.node-ping {
+  animation: node-ping 2.4s ease-out infinite;
 }
 
 /* Sections focused after an in-page jump: no outline box around the whole section. */
 section[tabindex="-1"]:focus {
   outline: none;
+}
+
+/* ───────────── Field cards: the copper top line "switches on" on hover ───────────── */
+.field-line {
+  transform: scaleX(0.12);
+  transition: transform 0.9s var(--ease-out-expo);
+}
+@media (hover: hover) {
+  .field-card:hover .field-line {
+    transform: scaleX(1);
+  }
+}
+.field-card:focus-within .field-line {
+  transform: scaleX(1);
 }

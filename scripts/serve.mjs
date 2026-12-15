@@ -1,11 +1,13 @@
 // Minimal static server for the out/ folder, used by the Playwright tests.
-// Unknown paths get out/404.html with status 404, like on GitHub Pages.
+// Serves the site under its base path (BASE_PATH, default /portfolio-de), like GitHub Pages does
+// for a project site. Unknown paths get out/404.html with status 404.
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 
 const root = join(process.cwd(), "out");
 const port = Number(process.env.PORT ?? 4180);
+const base = (process.env.BASE_PATH ?? "/portfolio-de").replace(/\/$/, "");
 const types = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript",
@@ -34,7 +36,13 @@ async function resolve(urlPath) {
 }
 
 createServer(async (req, res) => {
-  const file = await resolve(req.url ?? "/");
+  const url = req.url ?? "/";
+  if (base && (url === "/" || url === base)) {
+    res.writeHead(301, { location: `${base}/` });
+    res.end();
+    return;
+  }
+  const file = base && !url.startsWith(`${base}/`) ? null : await resolve(url.slice(base.length) || "/");
   if (!file) {
     res.writeHead(404, { "content-type": types[".html"] });
     res.end(await readFile(join(root, "404.html")));

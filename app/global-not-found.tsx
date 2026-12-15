@@ -1,37 +1,44 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import "./globals.css";
 import { fontVars } from "@/lib/fonts";
 import { ThemeScript } from "@/components/ThemeScript";
+import { ui } from "@/data/ui";
+import { langs, paths } from "@/lib/i18n";
+import { asset } from "@/lib/asset";
 
-// 404 for any unknown URL, in both languages (it sits outside the RO/EN layouts).
+// 404 for any unknown URL, in all three languages (it sits outside the DE/EN/RO layouts).
 export const metadata: Metadata = {
-  title: "404 · John Mnl",
-  robots: { index: false },
-  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
+  title: "404 · Ioan Manolache",
+  robots: { index: false, follow: false },
+  icons: { icon: [{ url: asset("/icon.svg"), type: "image/svg+xml" }] },
 };
 
 export default function GlobalNotFound() {
   return (
-    <html lang="ro" className={fontVars} suppressHydrationWarning>
+    <html lang="de" className={fontVars} suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>
       <body className="antialiased">
         <main className="container-x flex min-h-[100svh] flex-col justify-center py-20">
-          <p className="t-label fade-up text-muted">
-            <span className="text-accent-fg">(</span>404<span className="text-accent-fg">)</span>
-          </p>
-          <h1 className="t-display fade-up mt-6 text-[clamp(3.6rem,13vw,12rem)]" style={{ ["--d" as string]: "0.08s" }}>
-            Pagina <span className="em-serif">nu există</span>
+          <p className="t-label fade-up text-accent-fg">404</p>
+          <h1 className="t-display fade-up mt-6 text-[clamp(3.2rem,11vw,9rem)]" style={{ ["--d" as string]: "0.08s" }}>
+            {ui.de.notFound.title}
             <span className="text-accent-fg">.</span>
           </h1>
-          <p className="t-lead fade-up mt-6 text-ink-2" lang="en" style={{ ["--d" as string]: "0.16s" }}>
-            This page does not exist.
-          </p>
+          <ul className="fade-up mt-6 grid gap-1 text-ink-2" style={{ ["--d" as string]: "0.16s" }}>
+            {langs.map((l) => (
+              <li key={l} lang={l}>
+                {ui[l].notFound.text}
+              </li>
+            ))}
+          </ul>
           <div className="fade-up mt-10 flex flex-wrap gap-3" style={{ ["--d" as string]: "0.24s" }}>
-            <Link href="/" className="btn btn-primary">Înapoi acasă</Link>
-            <Link href="/en/" className="btn btn-ghost" lang="en">Back home</Link>
+            {langs.map((l, i) => (
+              <a key={l} href={asset(paths.home(l))} lang={l} hrefLang={l} className={i === 0 ? "btn btn-primary" : "btn btn-ghost"}>
+                {ui[l].notFound.back}
+              </a>
+            ))}
           </div>
         </main>
       </body>

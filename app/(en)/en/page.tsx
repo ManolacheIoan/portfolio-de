@@ -1,8 +1,5 @@
-import { HomePage } from "@/components/HomePage";
-import { homeUrls, pageMetadata } from "@/lib/seo";
+import { home } from "@/lib/routes";
 
-export const metadata = pageMetadata("en", homeUrls);
-
-export default function Page() {
-  return <HomePage lang="en" />;
-}
+const r = home("en");
+export const metadata = r.metadata;
+export default r.Page;

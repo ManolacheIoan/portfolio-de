@@ -1,58 +1,71 @@
 import type { Metadata } from "next";
-import { profile, SITE_URL } from "@/data/profile";
-import { locale, paths, type Lang } from "@/lib/i18n";
-
-export const siteTitle = `${profile.name} (${profile.alias})`;
-
-export const siteDescription: Record<Lang, string> = {
-  ro: "Portofoliul lui Ioan Manolache (John Mnl): Software Engineer din România, care construiește aplicații full-stack, masterand în Automatică și Informatică Aplicată la UGAL și fondatorul Manotek. Proiecte cu Next.js, TypeScript, Python și PostgreSQL.",
-  en: "Portfolio of Ioan Manolache (John Mnl): Software Engineer from Romania building full-stack applications, MSc student in Automation and Applied Informatics at UGAL and founder of Manotek. Projects built with Next.js, TypeScript, Python and PostgreSQL.",
-};
+import { profile } from "@/data/profile";
+import { ui } from "@/data/ui";
+import { langs, locale, type Lang } from "@/lib/i18n";
+import { absolute, asset } from "@/lib/asset";
 
 export const themeColor = [
-  { media: "(prefers-color-scheme: light)", color: "#f1edf1" },
-  { media: "(prefers-color-scheme: dark)", color: "#110c14" },
+  { media: "(prefers-color-scheme: light)", color: "#eef1f2" },
+  { media: "(prefers-color-scheme: dark)", color: "#0d1316" },
 ];
 
-/** Shared metadata for a whole language. Pages add their own title/description/canonical. */
+/**
+ * noindex for now: the site is not meant to be found in search engines until the owner decides.
+ * Flip INDEXING to true to allow it (robots.txt already allows crawling, so the tag is seen).
+ */
+export const INDEXING = false;
+
+const ogImage = (lang: Lang) => ({ url: absolute(`/og-${lang}.png`), width: 1200, height: 630, alt: ui[lang].meta.homeTitle });
+
+/** Shared metadata for a whole language. Pages add their own title/description/alternates. */
 export function baseMetadata(lang: Lang): Metadata {
   return {
-    metadataBase: new URL(SITE_URL),
-    title: { default: `${siteTitle} · ${lang === "ro" ? "Portofoliu" : "Portfolio"}`, template: `%s · ${profile.alias}` },
-    description: siteDescription[lang],
-    applicationName: profile.alias,
+    title: { default: ui[lang].meta.homeTitle, template: `%s · ${profile.name}` },
+    description: ui[lang].meta.homeDescription,
+    applicationName: profile.name,
     authors: [{ name: profile.name }],
     creator: profile.name,
+    robots: INDEXING ? { index: true, follow: true } : { index: false, follow: false, googleBot: { index: false, follow: false } },
     openGraph: {
       type: "website",
-      siteName: `${profile.alias} · ${profile.name}`,
+      siteName: profile.name,
       locale: locale[lang],
-      alternateLocale: locale[lang === "ro" ? "en" : "ro"],
-      images: [{ url: "/og-v2.png", width: 1200, height: 630, alt: siteTitle }],
+      alternateLocale: langs.filter((l) => l !== lang).map((l) => locale[l]),
+      images: [ogImage(lang)],
     },
-    twitter: { card: "summary_large_image", images: ["/og-v2.png"] },
-    icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
+    twitter: { card: "summary_large_image", images: [ogImage(lang).url] },
+    icons: { icon: [{ url: asset("/icon.svg"), type: "image/svg+xml" }] },
   };
 }
 
-/** Title, description and language alternates for one page. `ro`/`en` are the page's two URLs. */
-export function pageMetadata(lang: Lang, opts: { title?: string; description?: string; ro: string; en: string }): Metadata {
-  const url = lang === "ro" ? opts.ro : opts.en;
+/** Title, description and language alternates for one page. `urls` = the page's path in each language. */
+export function pageMetadata(
+  lang: Lang,
+  opts: { title?: string; absoluteTitle?: boolean; description?: string; urls: Record<Lang, string> },
+): Metadata {
+  const url = absolute(opts.urls[lang]);
+  const title = opts.title ? (opts.absoluteTitle ? { absolute: opts.title } : opts.title) : undefined;
   return {
-    ...(opts.title ? { title: opts.title } : {}),
+    ...(title ? { title } : {}),
     ...(opts.description ? { description: opts.description } : {}),
     alternates: {
       canonical: url,
-      languages: { ro: opts.ro, en: opts.en, "x-default": opts.ro },
+      languages: {
+        de: absolute(opts.urls.de),
+        en: absolute(opts.urls.en),
+        ro: absolute(opts.urls.ro),
+        "x-default": absolute(opts.urls.de),
+      },
     },
     openGraph: {
+      type: "website",
       url,
-      ...(opts.title ? { title: `${opts.title} · ${profile.alias}` } : {}),
-      ...(opts.description ? { description: opts.description } : {}),
+      siteName: profile.name,
       locale: locale[lang],
-      images: [{ url: "/og-v2.png", width: 1200, height: 630, alt: siteTitle }],
+      alternateLocale: langs.filter((l) => l !== lang).map((l) => locale[l]),
+      ...(opts.title ? { title: opts.title } : {}),
+      ...(opts.description ? { description: opts.description } : {}),
+      images: [ogImage(lang)],
     },
   };
 }
-
-export const homeUrls = { ro: paths.home("ro"), en: paths.home("en") };

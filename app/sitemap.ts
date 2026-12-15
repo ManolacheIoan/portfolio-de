@@ -1,22 +1,24 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/data/profile";
 import { projects } from "@/data/projects";
-import { paths } from "@/lib/i18n";
+import { langs, paths, type Lang } from "@/lib/i18n";
+import { absolute } from "@/lib/asset";
 
-// Generated at build time into /sitemap.xml.
+// /sitemap.xml with the three language versions of every page. Not linked from robots.txt
+// while the site is noindex (see lib/seo.ts).
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = [
-    { ro: paths.home("ro"), en: paths.home("en"), priority: 1 },
-    { ro: paths.projects("ro"), en: paths.projects("en"), priority: 0.8 },
-    ...projects.map((p) => ({ ro: paths.project("ro", p.slug), en: paths.project("en", p.slug), priority: 0.6 })),
+  const pages: ((l: Lang) => string)[] = [
+    paths.home,
+    paths.projects,
+    ...projects.map((p) => (l: Lang) => paths.project(l, p.slug)),
+    paths.imprint,
+    paths.privacy,
   ];
-  return pages.flatMap((pg) =>
-    (["ro", "en"] as const).map((l) => ({
-      url: `${SITE_URL}${pg[l]}`,
-      priority: pg.priority,
-      alternates: { languages: { ro: `${SITE_URL}${pg.ro}`, en: `${SITE_URL}${pg.en}` } },
+  return pages.flatMap((page) =>
+    langs.map((l) => ({
+      url: absolute(page(l)),
+      alternates: { languages: Object.fromEntries(langs.map((x) => [x, absolute(page(x))])) },
     })),
   );
 }
