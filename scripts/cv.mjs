@@ -121,7 +121,7 @@ ${education
     row(
       esc(e.period),
       `<b>${esc(e.degree[lang])} · ${esc(e.program[lang])}</b><br><span class="muted">${esc(e.school[lang])} · ${esc(e.note[lang])}</span>${
-        e.thesis ? `<br><span class="muted">${esc(e.thesis.title[lang])}</span>` : ""
+        e.thesis ? `<br><span class="muted">${lang === "de" ? "Abschlussarbeit" : "Thesis"}: ${esc(e.thesis.title[lang])}</span>` : ""
       }`,
     ),
   )
