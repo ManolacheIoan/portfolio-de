@@ -22,10 +22,16 @@ function Letters({ word, start }: { word: string; start: number }) {
   );
 }
 
+/** "Degree: subject" → two lines, broken after the colon (same text size on every screen). */
+const headlineLines = (text: string) => {
+  const i = text.indexOf(": ");
+  return i < 0 ? [text] : [text.slice(0, i + 1), text.slice(i + 2)];
+};
+
 export function Hero({ lang }: { lang: Lang }) {
   const t = ui[lang];
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden pb-44 pt-24 sm:pt-28 md:pb-40 lg:min-h-[100svh]">
+    <section id="top" className="relative isolate overflow-hidden pb-44 pt-24 sm:pt-28 md:pb-40 lg:min-h-[100svh]">
       {/* Background: power lines along the bottom, fading upwards */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-44 opacity-80 [mask-image:linear-gradient(to_top,#000_50%,transparent)] md:h-[34%] md:min-h-52">
         <PowerLines />
@@ -45,9 +51,7 @@ export function Hero({ lang }: { lang: Lang }) {
         <div className="mt-14 lg:mt-24">
           <div className="max-w-5xl">
             <h1 id="hero-title" className="t-display text-[clamp(3.2rem,11vw,9.5rem)] [font-variation-settings:'opsz'_96,'wdth'_92]">
-              <span className="sr-only">
-                {profile.name}. {profile.headline[lang]}
-              </span>
+              <span className="sr-only">{profile.name}</span>
               <span className="block">
                 <Letters word={profile.firstName} start={0} />
               </span>
@@ -61,7 +65,11 @@ export function Hero({ lang }: { lang: Lang }) {
               </span>
             </h1>
             <p className="fade-up mt-6 font-display text-[clamp(1.35rem,2.6vw,2.1rem)] font-semibold leading-tight tracking-[-0.02em]" style={d("0.35s")}>
-              {profile.headline[lang]}
+              {headlineLines(profile.headline[lang]).map((line, i) => (
+                <span key={i} className="block text-balance">
+                  {line}
+                </span>
+              ))}
             </p>
             <p className="fade-up t-lead mt-4 max-w-[46ch] text-ink-2" style={d("0.45s")}>
               {profile.message[lang]}

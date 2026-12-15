@@ -122,7 +122,7 @@ const de = {
       "Ioan Manolache, 23, aus Rumänien: Bachelor in Automatisierungstechnik und Angewandter Informatik. Sucht ab Januar/Februar 2027 einen praktischen Einstieg in Elektroinstallation, Energienetze oder Automatisierung in Deutschland.",
     projectsTitle: "Projekte",
     projectsDescription: "Eigene Prototypen von Ioan Manolache, mit Hilfe von KI gebaut: Șantier+, Manotek Watch, Devizo, Revizia und weitere, dazu Demo-Websites.",
-    imprintDescription: "Impressum (Entwurf) der Bewerbungs-Website von Ioan Manolache.",
+    imprintDescription: "Impressum der Bewerbungs-Website von Ioan Manolache.",
     privacyDescription: "Datenschutzerklärung (Entwurf) der Bewerbungs-Website von Ioan Manolache.",
   },
 };
@@ -246,7 +246,7 @@ const en: Ui = {
       "Ioan Manolache, 23, from Romania: bachelor's in Automation and Applied Informatics. Looking for a hands-on start in electrical installation, power grids or automation in Germany from January/February 2027.",
     projectsTitle: "Projects",
     projectsDescription: "Own prototypes by Ioan Manolache, built with the help of AI: Șantier+, Manotek Watch, Devizo, Revizia and more, plus demo websites.",
-    imprintDescription: "Legal notice (draft) of Ioan Manolache's application website.",
+    imprintDescription: "Legal notice of Ioan Manolache's application website.",
     privacyDescription: "Privacy policy (draft) of Ioan Manolache's application website.",
   },
 };
@@ -368,7 +368,7 @@ const ro: Ui = {
       "Ioan Manolache, 23 de ani, din România: licențiat în Automatică și Informatică Aplicată. Caută din ianuarie/februarie 2027 un început practic în instalații electrice, rețele de energie sau automatizări în Germania.",
     projectsTitle: "Proiecte",
     projectsDescription: "Prototipuri proprii ale lui Ioan Manolache, făcute cu ajutorul AI: Șantier+, Manotek Watch, Devizo, Revizia și altele, plus site-uri demo.",
-    imprintDescription: "Impressum (ciornă) pentru site-ul de candidatură al lui Ioan Manolache.",
+    imprintDescription: "Impressum pentru site-ul de candidatură al lui Ioan Manolache.",
     privacyDescription: "Politica de confidențialitate (ciornă) pentru site-ul de candidatură al lui Ioan Manolache.",
   },
 };

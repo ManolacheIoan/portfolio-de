@@ -104,7 +104,7 @@ footer { position: absolute; left: 15mm; right: 15mm; bottom: 8mm; font-size: 7.
     <div class="kicker">${esc(cv.title[lang])}</div>
     <h1>${esc(profile.name)}</h1>
     <div class="role">${esc(cv.role[lang])}</div>
-    <div class="headline">${esc(profile.headline[lang])}</div>
+    <div class="headline">${esc(profile.headline[lang]).replace(": ", ":<br>")}</div>
     <div class="contact">${contact.map((c) => `<span>${c}</span>`).join("")}</div>
     <div class="contact">${links.slice(0, 2).map((c) => `<span>${c}</span>`).join("")}</div>
     <div class="contact tight">${links.slice(2).map((c) => `<span>${c}</span>`).join("")}</div>

@@ -18,7 +18,7 @@ const html = (lang) => `<!doctype html><html><head><meta charset="utf-8">
 .k{font:500 15px "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#e9a16c}
 h1{font:700 92px/0.92 "Bricolage Grotesque";font-variation-settings:"wdth" 92;letter-spacing:-.03em;margin-top:26px}
 h1 b{color:#e9a16c}
-.h{font:700 34px/1.15 "Bricolage Grotesque";letter-spacing:-.02em;margin-top:26px;max-width:640px}
+.h{font:700 30px/1.2 "Bricolage Grotesque";letter-spacing:-.02em;margin-top:24px;max-width:740px}
 .m{font-size:22px;line-height:1.45;color:#c2ced2;margin-top:14px;max-width:640px}
 .a{position:absolute;left:72px;bottom:56px;font:500 15px "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase;display:flex;gap:10px;align-items:center}
 .a i{width:10px;height:10px;border-radius:50%;background:#4fbf6a}
@@ -30,7 +30,7 @@ svg{position:absolute;left:0;right:0;bottom:0;width:1200px;height:220px}
 <path d="M-20 70 Q600 190 1220 70" fill="none" stroke="#da8a4f" stroke-width="2.2" stroke-dasharray="90 2000" stroke-dashoffset="-520"/></svg>
 <div class="k">${esc({ de: "Bewerbung · Elektro, Energie, Bau", en: "Application · Electrical, energy, construction", ro: "Candidatură · Electrice, energie, construcții" }[lang])}</div>
 <h1>${esc(profile.firstName)}<br>${esc(profile.lastName)}<b>.</b></h1>
-<div class="h">${esc(profile.headline[lang])}</div>
+<div class="h">${esc(profile.headline[lang]).replace(": ", ":<br>")}</div>
 <div class="m">${esc(profile.message[lang])}</div>
 <div class="a"><i></i>${esc(profile.availability[lang])}</div>
 <img src="${src}" alt="">

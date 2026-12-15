@@ -1,8 +1,8 @@
 import type { Lang } from "../lib/i18n";
 
 /**
- * Impressum and Datenschutz: DRAFTS. Text in [square brackets] is missing data and is
- * highlighted on the page. The German version is the one that counts; EN and RO are translations.
+ * Impressum: name and email only (no address on purpose).
+ * Datenschutz: DRAFT. Text in [square brackets] is missing data and is highlighted on the page. The German version is the one that counts; EN and RO are translations.
  * See README → "Vor der Veröffentlichung".
  */
 type Block = { h: string; p: string[] };
@@ -15,12 +15,12 @@ export const imprint: Doc = {
   de: [
     {
       h: "Angaben gemäß § 5 DDG",
-      p: [NAME, "[Straße und Hausnummer]", "[Postleitzahl und Ort]", "[Land]"],
+      p: [NAME],
     },
     { h: "Kontakt", p: [`E-Mail: ${EMAIL}`] },
     {
       h: "Verantwortlich für den Inhalt",
-      p: [`${NAME}, Anschrift wie oben.`],
+      p: [NAME],
     },
     {
       h: "Art der Website",
@@ -36,9 +36,9 @@ export const imprint: Doc = {
     },
   ],
   en: [
-    { h: "Information under § 5 DDG (German Digital Services Act)", p: [NAME, "[Street and number]", "[Postcode and city]", "[Country]"] },
+    { h: "Information under § 5 DDG (German Digital Services Act)", p: [NAME] },
     { h: "Contact", p: [`Email: ${EMAIL}`] },
-    { h: "Responsible for the content", p: [`${NAME}, address as above.`] },
+    { h: "Responsible for the content", p: [NAME] },
     {
       h: "Type of website",
       p: ["Private application website. No goods or services are offered. The projects shown are my own prototypes without real clients."],
@@ -49,9 +49,9 @@ export const imprint: Doc = {
     },
   ],
   ro: [
-    { h: "Date conform § 5 DDG (legea germană a serviciilor digitale)", p: [NAME, "[Strada și numărul]", "[Cod poștal și localitate]", "[Țara]"] },
+    { h: "Date conform § 5 DDG (legea germană a serviciilor digitale)", p: [NAME] },
     { h: "Contact", p: [`Email: ${EMAIL}`] },
-    { h: "Responsabil pentru conținut", p: [`${NAME}, adresa de mai sus.`] },
+    { h: "Responsabil pentru conținut", p: [NAME] },
     {
       h: "Tipul site-ului",
       p: ["Site privat de candidatură. Nu se oferă produse sau servicii. Proiectele prezentate sunt prototipuri proprii, fără clienți reali."],

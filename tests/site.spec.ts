@@ -42,6 +42,13 @@ for (const lang of langs) {
         expect(Number(await h.evaluate((el) => getComputedStyle(el.closest("[data-reveal]") ?? el).opacity)), id).toBe(1);
       }
       await expect(page.getByText(profile.message[lang]).first()).toBeVisible();
+      // Screen readers: the h1 is just the name, and the headline is read once.
+      await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(profile.name);
+      const hero = await page.locator("#top").ariaSnapshot();
+      expect(hero.split(profile.name).length - 1, "name once in the hero").toBe(1);
+      expect(hero.split(profile.headline[lang].split(": ")[1]).length - 1, "headline once").toBe(1);
+      const banner = await page.locator("header").first().ariaSnapshot();
+      expect(banner.split(profile.name).length - 1, "name once in the header").toBe(1);
       await page.waitForLoadState("networkidle");
       expect(errors).toEqual([]);
     });
@@ -138,13 +145,20 @@ for (const lang of langs) {
       expect(await page.locator("body").innerText()).not.toMatch(/\+\d{2}[\s\d]{8,}/);
     });
 
-    test("legal pages are drafts with marked placeholders", async ({ page }) => {
-      for (const p of [paths.imprint(lang), paths.privacy(lang)]) {
-        const res = await page.goto(rel(p));
-        expect(res?.status(), p).toBe(200);
-        await expect(page.locator("h1")).toBeVisible();
-        await expect(page.locator("mark").first()).toBeVisible();
-      }
+    test("imprint: name and email, no placeholders or draft note; privacy still marked", async ({ page }) => {
+      let res = await page.goto(rel(paths.imprint(lang)));
+      expect(res?.status()).toBe(200);
+      const main = page.locator("main");
+      await expect(main).toContainText(profile.name);
+      await expect(main).toContainText(profile.email);
+      await expect(page.locator("main mark")).toHaveCount(0);
+      const text = await main.innerText();
+      expect(text).not.toMatch(/\[|wie oben|as above|de mai sus/);
+      expect(text).not.toContain(t.legal.draftNote);
+      expect(text).not.toContain(t.legal.draft);
+      res = await page.goto(rel(paths.privacy(lang)));
+      expect(res?.status()).toBe(200);
+      await expect(page.locator("mark").first()).toBeVisible();
     });
   });
 }

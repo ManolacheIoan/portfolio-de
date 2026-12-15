@@ -25,16 +25,22 @@ function Marked({ text }: { text: string }) {
 export function LegalPage({ lang, kind }: { lang: Lang; kind: "imprint" | "privacy" }) {
   const t = ui[lang].legal;
   const doc = (kind === "imprint" ? imprint : privacy)[lang];
+  // Only the privacy page is still a draft.
+  const draft = kind === "privacy";
   return (
     <PageTransition>
       <article className="container-x pb-24 pt-32 sm:pt-40">
-        <p className="t-label fade-up inline-flex items-center gap-2 rounded-full border border-dashed border-accent px-3 py-1.5 text-accent-fg">{t.draft}</p>
-        <h1 className="t-display fade-up mt-6 text-[clamp(2.8rem,8vw,6.5rem)]" style={{ ["--d" as string]: "0.08s" }}>
+        {draft ? (
+          <p className="t-label fade-up mb-6 inline-flex items-center gap-2 rounded-full border border-dashed border-accent px-3 py-1.5 text-accent-fg">{t.draft}</p>
+        ) : null}
+        <h1 className="t-display fade-up block text-[clamp(2.8rem,8vw,6.5rem)]" style={{ ["--d" as string]: "0.08s" }}>
           {kind === "imprint" ? t.imprintTitle : t.privacyTitle}
         </h1>
-        <p className="fade-up mt-6 max-w-[60ch] text-muted" style={{ ["--d" as string]: "0.14s" }}>
-          {t.draftNote}
-        </p>
+        {draft ? (
+          <p className="fade-up mt-6 max-w-[60ch] text-muted" style={{ ["--d" as string]: "0.14s" }}>
+            {t.draftNote}
+          </p>
+        ) : null}
         <div className="mt-14 grid max-w-3xl gap-10">
           {doc.map((b) => (
             <section key={b.h}>

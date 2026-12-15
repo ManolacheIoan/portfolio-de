@@ -22,9 +22,9 @@ export const profile = {
   cv: { de: "/cv/Lebenslauf-Ioan-Manolache.pdf", en: "/cv/CV-Ioan-Manolache-EN.pdf" },
 
   headline: {
-    de: "Ingenieur für Automatisierungstechnik und Angewandte Informatik",
-    en: "Engineer in Automation and Applied Informatics",
-    ro: "Inginer în Automatică și Informatică Aplicată",
+    de: "Abgeschlossenes Ingenieurstudium in Rumänien: Automatisierung und Angewandte Informatik",
+    en: "Engineering degree completed in Romania: Automation and Applied Informatics",
+    ro: "Studii de inginerie absolvite în România: Automatică și Informatică Aplicată",
   } satisfies L,
 
   /** The central message. */
