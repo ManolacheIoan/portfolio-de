@@ -1,75 +1,87 @@
-import type { L, LList } from "@/lib/i18n";
+import type { L, LList } from "../lib/i18n";
 
 /**
- * Everything about you, in one place.
- * Text in [square brackets] is a placeholder: replace it (see README → "Ce mai trebuie completat").
+ * Everything about you, in one place. Used by the site and by the CV (scripts/cv.ts).
+ * Keep the facts here identical for all three languages.
  */
 export const profile = {
   name: "Ioan Manolache",
-  alias: "John Mnl",
   firstName: "Ioan",
   lastName: "Manolache",
-  city: { ro: "România", en: "Romania" } satisfies L,
-  /** IANA time zone, used for the live clock in the hero. */
-  timeZone: "Europe/Bucharest",
+  age: 23,
+  country: { de: "Rumänien", en: "Romania", ro: "România" } satisfies L,
 
-  /** Leave empty ("") until you have it. The site hides what is missing. */
   email: "ioan.manolache.dev@gmail.com",
   socials: {
-    github: "https://github.com/ManolacheIoan",
     linkedin: "https://www.linkedin.com/in/ioan-manolache-469a2a31b/",
+    github: "https://github.com/ManolacheIoan",
   },
 
-  /** Your photo, e.g. "/me.jpg" in /public (portrait, 4:5). Empty = elegant monogram placeholder. */
   photo: "/me.jpg",
-  /** CV file in /public. */
-  cv: "/cv.pdf",
+  /** CV files in /public/cv. There is no Romanian CV: /ro/ offers both. */
+  cv: { de: "/cv/Lebenslauf-Ioan-Manolache.pdf", en: "/cv/CV-Ioan-Manolache-EN.pdf" },
 
-  /** Small status line in the hero. Set to null to hide it. */
+  headline: {
+    de: "Motiviert, zuverlässig und bereit zu lernen",
+    en: "Motivated, reliable and ready to learn",
+    ro: "Motivat, serios și dornic să învăț",
+  } satisfies L,
+
+  /** The central message. */
+  message: {
+    de: "Ich fange gern unten an, lerne den Beruf und kann später auch bei Technik und IT helfen.",
+    en: "I'm happy to start at the bottom, learn the trade, and later help with technology and IT as well.",
+    ro: "Încep cu plăcere de jos, învăț meseria și mai târziu pot ajuta și la partea tehnică și IT.",
+  } satisfies L,
+
   availability: {
-    ro: "Deschis la colaborări",
-    en: "Open to collaborations",
-  } satisfies L as L | null,
-
-  role: {
-    ro: "Software Engineer · Masterand Automatică și Informatică Aplicată, UGAL",
-    en: "Software Engineer · MSc student in Automation and Applied Informatics, UGAL",
+    de: "Verfügbar ab Januar/Februar 2027",
+    en: "Available from January/February 2027",
+    ro: "Disponibil din ianuarie/februarie 2027",
   } satisfies L,
 
-  /** Hero sentence. Words between *stars* are set in the italic serif. */
-  intro: {
-    ro: "Construiesc *aplicații complete*, de la interfață la server și bază de date. Simple de folosit oricând, oriunde.",
-    en: "I build *complete applications*, from interface to server and database. Simple to use anytime, anywhere.",
+  /** Fields I want to work in. Used in the CV header and in metadata. */
+  fields: {
+    de: "Elektroinstallation · Energienetze · Automatisierung · IT",
+    en: "Electrical installation · Power grids · Automation · IT",
+    ro: "Instalații electrice · Rețele de energie · Automatizări · IT",
   } satisfies L,
 
-  /** "About me" paragraphs. */
   about: {
-    ro: [
-      "Sunt Ioan, iar online semnez John Mnl. Am terminat licența în Automatică și Informatică Aplicată la Universitatea „Dunărea de Jos” din Galați și acum sunt în primul an de master, pe aceeași specializare.",
-      "Îmi place să duc un proiect de la o idee pe hârtie până la ceva ce poți deschide pe telefon: interfață, logică, date și publicare. Din același motiv am fondat Manotek, un studio mic prin care fac site-uri și aplicații pentru firme.",
-      "În paralel construiesc proiecte proprii, de la un ghid pentru alegerea unei mașini second-hand la o aplicație de antrenor personal, pentru a învăța lucruri noi.",
+    de: [
+      "Ich bin Ioan, 23 Jahre alt und komme aus Rumänien. Ich habe meinen Bachelor in Automatisierungstechnik und Angewandter Informatik an der Universität „Dunărea de Jos“ in Galați abgeschlossen.",
+      "Bisher habe ich vor allem Software entwickelt. Die Grundlagen der Elektrotechnik kenne ich aus dem Studium. Praktische Erfahrung möchte ich jetzt sammeln. Ich lerne schnell und frage nach, wenn ich etwas nicht weiß.",
+      "Jetzt möchte ich einen Beruf richtig in der Praxis lernen, im Team und auf der Baustelle. Ich suche eine langfristige Stelle in Deutschland.",
     ],
     en: [
-      "I'm Ioan, and online I go by John Mnl. I earned my bachelor's degree in Automation and Applied Informatics at “Dunărea de Jos” University of Galați, and I'm now in the first year of my master's in the same field.",
-      "I like taking a project from an idea on paper to something you can open on your phone: interface, logic, data and deployment. That's also why I founded Manotek, a small studio where I build websites and apps for businesses.",
-      "Alongside it I build my own projects, from a guide for choosing a used car to a personal-trainer app, to keep learning new things.",
+      "I'm Ioan, 23, from Romania. I completed my bachelor's degree in Automation and Applied Informatics at “Dunărea de Jos” University of Galați.",
+      "So far I have mostly developed software. I know the basics of electrical engineering from my studies. Now I want to gain practical experience. I learn quickly and I ask when I don't know something.",
+      "Now I want to learn a trade properly, hands-on, in a team and on site. I'm looking for a long-term position in Germany.",
+    ],
+    ro: [
+      "Sunt Ioan, am 23 de ani și sunt din România. Am absolvit licența în Automatică și Informatică Aplicată la Universitatea „Dunărea de Jos” din Galați.",
+      "Până acum am lucrat mai ales în software. Bazele electrotehnicii le știu din facultate. Acum vreau să capăt experiență practică. Învăț repede și întreb când nu știu ceva.",
+      "Vreau să învăț o meserie cu adevărat, în practică, în echipă și pe șantier. Caut un loc de muncă pe termen lung în Germania.",
     ],
   } satisfies LList,
 
-  /** Short facts shown next to the "About" text. */
   facts: [
-    { label: { ro: "Bază", en: "Based in" }, value: { ro: "România", en: "Romania" } },
-    { label: { ro: "Studii", en: "Studies" }, value: { ro: "Master, anul I · UGAL", en: "MSc, year 1 · UGAL" } },
-    { label: { ro: "Studio", en: "Studio" }, value: { ro: "Fondator Manotek", en: "Founder of Manotek" } },
-    { label: { ro: "Online", en: "Online" }, value: { ro: "John Mnl", en: "John Mnl" } },
+    { label: { de: "Alter", en: "Age", ro: "Vârstă" }, value: { de: "23 Jahre", en: "23", ro: "23 de ani" } },
+    { label: { de: "Herkunft", en: "From", ro: "Din" }, value: { de: "Rumänien", en: "Romania", ro: "România" } },
+    {
+      label: { de: "Studium", en: "Degree", ro: "Studii" },
+      value: { de: "B.Sc. Automatisierung & Informatik", en: "BSc Automation & Informatics", ro: "Licență Automatică și Informatică" },
+    },
+    {
+      label: { de: "Gesucht", en: "Looking for", ro: "Caut" },
+      value: { de: "Langfristige Stelle", en: "Long-term position", ro: "Loc pe termen lung" },
+    },
   ] satisfies { label: L; value: L }[],
-
-  /** Contact form. Paste your Formspree form ID (e.g. "xyzabcd") to send messages directly; empty = opens the email app. */
-  formspreeId: "xaeebrgl",
 };
 
-/** Public address of the site (no trailing slash). Used for SEO, sitemap and social previews. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://manolacheioan.github.io").replace(/\/$/, "");
-
-/** True when a value is still a [placeholder]. */
-export const isPlaceholder = (v: string | null | undefined) => !v || /^\[.*\]$/.test(v.trim());
+/**
+ * Public address of the site (no trailing slash). Provisional: GitHub Pages project URL.
+ * Change it with NEXT_PUBLIC_SITE_URL; its path (/portfolio-de) becomes the Next.js basePath.
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://manolacheioan.github.io/portfolio-de").replace(/\/$/, "");
+export const BASE_PATH = new URL(SITE_URL).pathname.replace(/\/$/, "");

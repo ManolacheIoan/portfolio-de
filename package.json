@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "images": "node scripts/optimize-images.mjs",
     "test:e2e": "playwright test",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "cv": "node --no-warnings scripts/cv.mjs"
   },
   "dependencies": {
     "motion": "^14.10.1",
