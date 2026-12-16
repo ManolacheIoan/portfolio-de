@@ -66,7 +66,6 @@ body { font: 9.2pt/1.42 Geist, "Helvetica Neue", Arial, sans-serif; color: #1d25
 a { color: inherit; text-decoration: none; }
 .line { position: absolute; left: 0; right: 0; top: 0; height: 30mm; z-index: -1; }
 header { display: grid; grid-template-columns: 1fr 31mm; gap: 8mm; align-items: end; }
-.kicker { font: 500 7.4pt/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #a4592a; }
 h1 { font: 600 25pt/1.05 "Bricolage Grotesque", Geist, sans-serif; letter-spacing: -.02em; margin: 2.2mm 0 1.6mm; color: #10171a; }
 .role { font-size: 10.4pt; font-weight: 500; color: #2b3a41; }
 .headline { font-size: 9.6pt; color: #4d5b61; margin-top: .6mm; }
@@ -101,7 +100,6 @@ footer { position: absolute; left: 15mm; right: 15mm; bottom: 8mm; font-size: 7.
 </svg>
 <header>
   <div>
-    <div class="kicker">${esc(cv.title[lang])}</div>
     <h1>${esc(profile.name)}</h1>
     <div class="role">${esc(cv.role[lang])}</div>
     <div class="headline">${esc(profile.headline[lang]).replace(": ", ":<br>")}</div>

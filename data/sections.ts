@@ -279,8 +279,8 @@ export const journey: { date: L; title: L; text: L; goal?: boolean }[] = [
       ro: "Obiectiv din ianuarie/februarie 2027: un început practic în Germania",
     },
     text: {
-      de: "Eine langfristige Stelle in einem Betrieb, in dem ich den Beruf in der Praxis lerne.",
-      en: "A long-term position at a company where I learn the trade in practice.",
+      de: "Eine langfristige Stelle in einem Betrieb, in dem ich mich in der Praxis gründlich einarbeite.",
+      en: "A long-term position at a company where I can learn the job thoroughly in practice.",
       ro: "Un loc de muncă pe termen lung, într-o firmă unde învăț meseria în practică.",
     },
     goal: true,

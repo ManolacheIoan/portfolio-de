@@ -7,12 +7,12 @@ type CvL = { de: string; en: string };
 export const cv = {
   title: { de: "Lebenslauf", en: "Curriculum Vitae" } satisfies CvL,
   role: {
-    de: "Berufseinstieg in Elektrotechnik, Energie und Bau",
-    en: "Career start in electrical work, energy and construction",
+    de: "Berufseinstieg in Elektrotechnik, Energie und Automatisierung",
+    en: "Career start in electrical engineering, energy and automation",
   } satisfies CvL,
   profile: {
-    de: "Absolvent (B.Sc.) der Automatisierungstechnik und Angewandten Informatik aus Rumänien, 23 Jahre. Bisher vor allem Software, die Grundlagen der Elektrotechnik kenne ich aus dem Studium. Praktische Erfahrung möchte ich jetzt sammeln. Ich fange gern unten an, lerne den Beruf und kann später auch bei Technik und IT helfen. Ich suche eine langfristige Stelle in Deutschland.",
-    en: "Graduate (BSc) in Automation and Applied Informatics from Romania, 23. So far mostly software; I know the basics of electrical engineering from my studies. Now I want to gain practical experience. I'm happy to start at the bottom, learn the trade and later help with technology and IT as well. I'm looking for a long-term position in Germany.",
+    de: "Absolvent (B.Sc.) der Automatisierungstechnik und Angewandten Informatik aus Rumänien, 23 Jahre. Bisher vor allem Software, die Grundlagen der Elektrotechnik kenne ich aus dem Studium. Praktische Erfahrung möchte ich jetzt sammeln. Ich arbeite mich gern gründlich ein, bevorzugt im Büro, Einsätze vor Ort sind für mich aber kein Problem. Später kann ich auch bei Technik und IT helfen. Ich suche eine langfristige Stelle in Deutschland.",
+    en: "Graduate (BSc) in Automation and Applied Informatics from Romania, 23. So far mostly software; I know the basics of electrical engineering from my studies. Now I want to gain practical experience. I'm keen to learn the job thoroughly, preferably office-based, though I'm happy to work on site too. Later I can also help with technology and IT. I'm looking for a long-term position in Germany.",
   } satisfies CvL,
   headings: {
     de: {
@@ -95,7 +95,7 @@ export const cv = {
     },
   },
   ready: {
-    de: "Von Grund auf lernen · Teamarbeit · Baustelle · Reisen (Montage) · Deutsch verbessern · Weiterbildungen",
-    en: "Learn from the ground up · Teamwork · Work on site · Travel (installation jobs) · Improve my German · Further training",
+    de: "Gründliche Einarbeitung · Teamarbeit · Büro und Einsätze vor Ort · Dienstreisen · Deutsch verbessern · Weiterbildungen",
+    en: "Thorough onboarding · Teamwork · Office and on-site work · Business travel · Improve my German · Further training",
   } satisfies CvL,
 };

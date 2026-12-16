@@ -29,9 +29,9 @@ export const profile = {
 
   /** The central message. */
   message: {
-    de: "Ich fange gern unten an, lerne den Beruf und kann später auch bei Technik und IT helfen.",
-    en: "I'm happy to start at the bottom, learn the trade, and later help with technology and IT as well.",
-    ro: "Încep cu plăcere de jos, învăț meseria și mai târziu pot ajuta și la partea tehnică și IT.",
+    de: "Ich arbeite mich gern gründlich ein, lerne die Aufgaben in der Praxis und kann später auch bei Technik und IT helfen.",
+    en: "I'm keen to learn the job thoroughly in practice, and later help with technology and IT as well.",
+    ro: "Învăț cu plăcere meseria temeinic, în practică, și mai târziu pot ajuta și la partea tehnică și IT.",
   } satisfies L,
 
   availability: {
@@ -51,17 +51,17 @@ export const profile = {
     de: [
       "Ich bin Ioan, 23 Jahre alt und komme aus Rumänien. Ich habe meinen Bachelor in Automatisierungstechnik und Angewandter Informatik an der Universität „Dunărea de Jos“ in Galați abgeschlossen.",
       "Bisher habe ich vor allem Software entwickelt. Die Grundlagen der Elektrotechnik kenne ich aus dem Studium. Praktische Erfahrung möchte ich jetzt sammeln. Ich lerne schnell und frage nach, wenn ich etwas nicht weiß.",
-      "Jetzt möchte ich einen Beruf richtig in der Praxis lernen, im Team und auf der Baustelle. Ich suche eine langfristige Stelle in Deutschland.",
+      "Jetzt möchte ich mich in der Praxis richtig in eine Stelle einarbeiten, im Team, am liebsten im Büro, aber auch Einsätze vor Ort sind für mich kein Problem. Ich suche eine langfristige Stelle in Deutschland.",
     ],
     en: [
       "I'm Ioan, 23, from Romania. I completed my bachelor's degree in Automation and Applied Informatics at “Dunărea de Jos” University of Galați.",
       "So far I have mostly developed software. I know the basics of electrical engineering from my studies. Now I want to gain practical experience. I learn quickly and I ask when I don't know something.",
-      "Now I want to learn a trade properly, hands-on, in a team and on site. I'm looking for a long-term position in Germany.",
+      "Now I want to properly learn a job in practice, in a team, preferably in the office, though I'm perfectly happy to work on site too. I'm looking for a long-term position in Germany.",
     ],
     ro: [
       "Sunt Ioan, am 23 de ani și sunt din România. Am absolvit licența în Automatică și Informatică Aplicată la Universitatea „Dunărea de Jos” din Galați.",
       "Până acum am lucrat mai ales în software. Bazele electrotehnicii le știu din facultate. Acum vreau să capăt experiență practică. Învăț repede și întreb când nu știu ceva.",
-      "Vreau să învăț o meserie cu adevărat, în practică, în echipă și pe șantier. Caut un loc de muncă pe termen lung în Germania.",
+      "Vreau să învăț o meserie cu adevărat, în practică, în echipă, de preferat la birou, dar nu am nicio problemă cu lucrul pe teren. Caut un loc de muncă pe termen lung în Germania.",
     ],
   } satisfies LList,
 
